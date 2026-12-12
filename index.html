@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Amin Chriki</title>
+<meta name="claude:search" content="Portfolio d'un étudiant développeur en BTS SIO SLAM. La page montre un appareil démonté sur un tapis d'atelier bleu : chaque pièce ouvre une compétence. Plus bas, une maquette d'application de suivi de réparations à manipuler, un projet PHP avec son code, le parcours et les contacts.">
+<meta name="description" content="Étudiant en BTS SIO option SLAM à Orléans, je cherche un stage en développement du 15 février au 2 avril 2027.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14202b;--soft:#50606d;--line:#cfd8df;--mat:#1a6aad;--deep:#14568f;--rim:#5c9ccf;--tape:#f2ab2e;--code:#14202b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.6vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25}
+
+/* Tapis d'atelier */
+header{background:var(--mat);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:14px}
+nav a{padding-block:10px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+nav a:last-child{margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:20px 56px}
+.hero p{margin-top:20px;max-width:34ch;font-size:19px}
+.stage{display:inline-block;margin-top:26px;background:var(--tape);color:#1d1503;padding:10px 16px;font-weight:700;line-height:1.3;transform:rotate(-1.2deg)}
+.mat{display:grid;grid-template:"s b b f" 1fr "s c k f" 1fr "s a a f" 1fr / 1.35fr 1fr 1fr 1.35fr;gap:10px;background:var(--deep);padding:10px;border-radius:14px}
+.mat button{font:inherit;color:#fff;background:var(--mat);border:2px solid transparent;border-radius:8px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:132px}
+.mat button:hover{border-color:var(--rim)}
+.mat button[aria-pressed=true]{border-color:var(--tape)}
+.mat svg{flex:1;width:100%;min-height:0;transition:transform .2s}
+.mat button[aria-pressed=true] svg{transform:translateY(-4px) rotate(-1.5deg)}
+.mat span{font-size:15px;line-height:1.2;font-weight:500;text-align:center}
+.note{grid-column:1/-1;background:#fff;color:#14202b;border-radius:8px;padding:16px 18px;min-height:112px}
+.note p{margin:4px 0 0;max-width:68ch;font-size:16px}
+
+section{padding-block:clamp(48px,7vw,96px)}
+section+section{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.two p+p,.two h2+p{margin-top:16px}.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+
+/* Maquette ICONNECTED */
+.btn{font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:#fff}.btn.go{background:var(--tape);border-color:var(--tape);color:#1d1503;font-weight:700}.btn.go:hover{background:#ffc04d}
+.btn:disabled{border-color:var(--line);color:var(--soft);background:#fff;cursor:default}
+.app{margin-top:36px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--ink);color:#fff;padding:12px 16px}.top b{font-size:18px;margin-right:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}.tools input{flex:1 1 200px}
+.app input,.app select,.app textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid #8797a3;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:520px}
+#list{border-right:1px solid var(--line)}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer}
+#list button:hover{background:#f3f7fa}#list button[aria-pressed=true]{background:#dcebf7}
+#list b{line-height:1.3}#list small{grid-column:1/-1}#list p{padding:20px 16px}
+.tag{align-self:start;font-size:14px;font-weight:700;padding:2px 8px;border-radius:4px;background:#e3e9ee;color:#14202b;white-space:nowrap}.t1{background:#cfe4f5}.t2{background:var(--tape)}.t3{background:#14202b;color:#fff}
+#fiche{padding:20px 24px}#fiche h3{font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 14px;font-size:14px;color:var(--soft)}
+.steps i{font-style:normal;border-top:8px solid var(--line);padding-top:6px}.steps .ok{border-color:var(--mat)}.steps .now{border-color:var(--tape);color:var(--ink);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}.app label{display:block;font-size:15px;font-weight:500;margin-top:14px}
+#log{list-style:none;margin:14px 0;padding:0;font-size:16px}#log li{padding:8px 0;border-top:1px solid var(--line)}
+.row input{flex:1 1 180px;width:auto}.app+small{display:block;margin-top:12px}
+
+pre{margin:0;background:var(--code);color:#e9eff4;padding:20px;border-radius:8px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace}
+pre mark{background:var(--tape);color:#1d1503;padding:1px 3px}
+ul.plain{margin:18px 0 0;padding-left:20px}ul.plain li{margin-top:6px}ul.plain+p{margin-top:16px}
+
+dl{margin:0;display:grid;grid-template-columns:11em minmax(0,1fr)}
+dt,dd{margin:0;padding:16px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd p{font-size:16px}
+
+footer{background:var(--mat);color:#fff;padding-block:clamp(48px,7vw,88px) 32px}
+.mail{display:inline-block;margin:20px 0;font-size:clamp(20px,3.6vw,38px);font-weight:700;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px}.links a{padding-block:10px}
+footer small{display:block;margin-top:40px;color:#fff}
+
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}#list{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero p{max-width:46ch}}
+@media(max-width:600px){
+ .mat{grid-template:"s b b" "s c k" "f a a" / 1.2fr 1fr 1fr;gap:6px;padding:6px}
+ .mat button{padding:10px 4px 8px;min-height:120px}.mat span{font-size:13px}.mat svg{max-height:200px}
+ .steps{font-size:13px}#fiche{padding:18px 16px}
+ dl{display:block}dd{border:0;padding-top:0}dt{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<nav aria-label="Navigation"><a href="#atelier">Suivi des réparations</a><a href="#todo">ToDo List</a><a href="#parcours">Parcours</a><a href="#contact">Me contacter</a></nav>
+<div class="hero">
+ <div>
+  <h1>Mohamed Amin Chriki</h1>
+  <p>Étudiant développeur à Orléans. Pendant mon premier stage, j'ai fait une application pour que deux techniciens sachent où en est chaque réparation.</p>
+  <p>Du coup, voici ce que je sais faire, en pièces détachées.</p>
+  <div class="stage">Je cherche un stage<br>du 15 février au 2 avril 2027</div>
+ </div>
+ <div class="mat" id="mat">
+  <button data-k="s" style="grid-area:s"><svg viewBox="0 0 130 270" aria-hidden="true"><rect x="9" y="9" width="116" height="256" rx="18" fill="#0a2c48" opacity=".5"/><rect x="4" y="3" width="116" height="256" rx="18" fill="#10181f"/><rect x="11" y="12" width="102" height="238" rx="11" fill="#eef4f8"/><path d="M11 23a11 11 0 0 1 11-11h80a11 11 0 0 1 11 11v30H11z" fill="#f2ab2e"/><rect x="20" y="32" width="50" height="8" rx="2" fill="#1d1503"/><g fill="#14202b"><rect x="20" y="66" width="60" height="6"/><rect x="20" y="112" width="44" height="6"/><rect x="20" y="158" width="66" height="6"/></g><g fill="#c3d0da"><rect x="20" y="80" width="84" height="5"/><rect x="20" y="126" width="84" height="5"/><rect x="20" y="172" width="84" height="5"/></g><g fill="#1a6aad"><rect x="20" y="80" width="62" height="5"/><rect x="20" y="126" width="28" height="5"/><rect x="20" y="172" width="84" height="5"/></g><rect x="20" y="208" width="84" height="26" rx="5" fill="#14202b"/><path d="M78 12h24a11 11 0 0 1 11 11v120z" fill="#fff" opacity=".28"/><rect x="48" y="16" width="28" height="7" rx="3.5" fill="#10181f"/></svg><span>HTML, CSS, JavaScript</span></button>
+  <button data-k="b" style="grid-area:b"><svg viewBox="0 0 240 100" aria-hidden="true"><path d="M12 14h222v46h-92v40H12z" fill="#0a2c48" opacity=".5"/><path d="M6 8h222v46h-92v40H6z" fill="#176b4d"/><path d="M6 8h222v3H9v83H6z" fill="#3b9a78"/><g stroke="#d9b45c" stroke-width="1.5" fill="none"><path d="M66 30h30v-12h40M66 38h44v10h60M40 62v22h60M50 62v14h70"/></g><rect x="24" y="22" width="42" height="40" rx="2" fill="#10181f"/><rect x="28" y="26" width="34" height="32" fill="#26323c"/><rect x="138" y="18" width="30" height="20" fill="#b9c4cc"/><rect x="176" y="18" width="42" height="28" fill="#10181f"/><g fill="#d9b45c"><rect x="104" y="64" width="22" height="4"/><rect x="104" y="72" width="22" height="4"/><rect x="104" y="80" width="22" height="4"/></g><circle cx="16" cy="18" r="4" fill="#d9b45c"/><circle cx="222" cy="50" r="3" fill="#d9b45c"/></svg><span>PHP, Symfony</span></button>
+  <button data-k="c" style="grid-area:c"><svg viewBox="0 0 90 80" aria-hidden="true"><rect x="19" y="15" width="60" height="58" fill="#0a2c48" opacity=".5"/><g fill="#d5dde3"><path d="M22 6h6v68h-6zM36 6h6v68h-6zM50 6h6v68h-6zM64 6h6v68h-6z"/></g><rect x="14" y="12" width="62" height="56" rx="3" fill="#10181f"/><path d="M14 15a3 3 0 0 1 3-3h56a3 3 0 0 1 3 3z" fill="#4a5a66"/><circle cx="22" cy="20" r="3" fill="#4a5a66"/><path d="M28 34h34M28 42h34M28 50h20" stroke="#8fa1ae" stroke-width="3"/></svg><span>MySQL, PostgreSQL</span></button>
+  <button data-k="k" style="grid-area:k"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M40 58h14v22H40z" fill="#c98a1c"/><rect x="18" y="10" width="62" height="54" rx="9" fill="#0a2c48" opacity=".5"/><rect x="13" y="6" width="62" height="54" rx="9" fill="#aab6bf"/><path d="M13 15a9 9 0 0 1 9-9h44a9 9 0 0 1 9 9z" fill="#dfe6eb"/><circle cx="44" cy="33" r="21" fill="#10181f"/><circle cx="44" cy="33" r="14" fill="#1c3a55"/><circle cx="44" cy="33" r="7" fill="#0a1016"/><circle cx="38" cy="27" r="3.5" fill="#cfe6f7"/></svg><span>Outils d'IA</span></button>
+  <button data-k="a" style="grid-area:a"><svg viewBox="0 0 240 90" aria-hidden="true"><rect x="16" y="14" width="206" height="72" rx="7" fill="#0a2c48" opacity=".5"/><rect x="10" y="8" width="206" height="72" rx="7" fill="#26323c"/><path d="M10 15a7 7 0 0 1 7-7h192a7 7 0 0 1 7 7z" fill="#4a5a66"/><path d="M178 8h20v72h-20z" fill="#f2ab2e"/><path d="M216 30h16v12h-16z" fill="#c98a1c"/><path d="M28 34h60M28 44h100M28 54h82" stroke="#93a4b0" stroke-width="4"/><path d="M150 34v16M142 42h16" stroke="#fff" stroke-width="4"/></svg><span>Ce qui me fait avancer</span></button>
+  <button data-k="f" style="grid-area:f"><svg viewBox="0 0 130 270" aria-hidden="true"><rect x="9" y="9" width="116" height="256" rx="18" fill="#0a2c48" opacity=".5"/><rect x="4" y="3" width="116" height="256" rx="18" fill="#8d9aa4"/><path d="M4 21A18 18 0 0 1 22 3h80a18 18 0 0 1 18 18z" fill="#c6d0d7"/><rect x="11" y="11" width="102" height="240" rx="12" fill="#5d6b76"/><rect x="18" y="20" width="36" height="46" rx="8" fill="#37434c"/><rect x="62" y="20" width="44" height="78" rx="4" fill="#6f7e89"/><rect x="18" y="108" width="88" height="112" rx="5" fill="#48555f"/><path d="M28 120h14v88H28zM82 120h14v88H82z" fill="#eef4f8" opacity=".35"/><g fill="#dfe6eb"><circle cx="18" cy="82" r="4"/><circle cx="46" cy="82" r="4"/><circle cx="22" cy="238" r="4"/><circle cx="102" cy="238" r="4"/></g><rect x="48" y="232" width="28" height="12" rx="4" fill="#10181f"/></svg><span>Python, Java, C#</span></button>
+  <div class="note" aria-live="polite"><h3 id="nt">La carte mère : PHP et Symfony</h3><p id="np">PHP est derrière mes deux projets : le suivi des réparations chez ICONNECTED et ma ToDo List, écrite sans framework.</p></div>
+ </div>
+</div>
+</div></header>
+
+<main>
+<section id="atelier"><div class="in">
+ <div class="two">
+  <div><h2>Savoir où en est chaque réparation</h2><p class="soft">Stage chez ICONNECTED, Orléans, avril à juin 2026</p></div>
+  <p>Une application web en PHP, MySQL et JavaScript, pour que deux techniciens suivent en temps réel l'avancement des interventions. La maquette ci-dessous montre l'idée : ouvrez une fiche, passez-la à l'étape suivante, ajoutez un appareil.</p>
+ </div>
+ <div class="app" id="app">
+  <div class="top"><b>Suivi des réparations</b><span id="count"></span><button class="btn go" id="new">Ajouter un appareil</button></div>
+  <div class="tools"><input id="q" type="search" placeholder="Chercher un appareil, un client" aria-label="Chercher un appareil ou un client"><div class="row" id="who"></div></div>
+  <div class="split"><div id="list"></div><div id="fiche"></div></div>
+ </div>
+ <small>Maquette refaite pour ce site. Les clients et les réparations sont inventés, et rien n'est enregistré.</small>
+</div></section>
+
+<section id="todo"><div class="in two">
+ <div>
+  <h2>Une ToDo List où chacun reste chez soi</h2>
+  <p class="soft">Projet de BTS, novembre et décembre 2026</p>
+  <p>Chaque utilisateur crée son compte et gère ses listes : priorité, statut, échéance, filtres et tableau de bord. C'est du PHP sans framework, avec PDO et MySQL.</p>
+  <ul class="plain"><li>mots de passe hachés, jamais stockés en clair</li><li>requêtes SQL préparées</li><li>textes échappés à l'affichage</li></ul>
+  <p><a href="https://github.com/Mohacj/PHP-PROJET-1">Voir le code sur GitHub</a></p>
+ </div>
+ <div>
+<pre tabindex="0"><code>function trouver_liste(PDO $pdo, int $liste_id, int $utilisateur_id)
+{
+    $stmt = $pdo->prepare(
+        'SELECT id, nom FROM liste
+         WHERE id = :id
+         <mark>AND utilisateur_id = :utilisateur_id</mark>'
+    );
+    $stmt->execute([
+        'id' => $liste_id,
+        'utilisateur_id' => $utilisateur_id,
+    ]);
+
+    return $stmt->fetch();
+}</code></pre>
+  <p style="margin-top:16px">La ligne surlignée est celle qui compte. Sans elle, il suffirait de changer le numéro dans l'adresse pour ouvrir la liste de quelqu'un d'autre.</p>
+ </div>
+</div></section>
+
+<section id="parcours"><div class="in two">
+ <div><h2>Parcours</h2><p>Je parle espagnol (ma langue maternelle), français et anglais. J'ai le permis et une voiture, et je peux me déplacer pour un stage.</p></div>
+ <dl>
+  <dt>Depuis septembre 2025</dt><dd><h3>BTS SIO, option SLAM</h3><p>Lycée Saint Paul Bourdon Blanc, Orléans</p></dd>
+  <dt>En préparation</dt><dd><h3>Certification SAP Joule Studio Developer</h3><p>Création d'agents IA et de workflows dans l'environnement SAP</p></dd>
+  <dt>Depuis février 2026</dt><dd><h3>Agent d'entretien, Orléans Métropole</h3><p>En parallèle de mes études</p></dd>
+  <dt>Hiver 2025-2026</dt><dd><h3>Employé boulanger, IDAL</h3><p>Saran</p></dd>
+  <dt>2024-2025</dt><dd><h3>BTS CIEL, première année validée</h3><p>Cybersécurité, informatique et réseaux, électronique. Lycée Maurice Genevoix, Ingré</p></dd>
+  <dt>2021-2024</dt><dd><h3>Bac général, maths et économie</h3><p>Lycée Pothier, Orléans</p></dd>
+ </dl>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+ <h2>Une place dans votre équipe ?</h2>
+ <a class="mail" href="mailto:mo.chrikijliouel@gmail.com">mo.chrikijliouel@gmail.com</a>
+ <div class="links"><a href="https://github.com/Mohacj">GitHub</a><a href="https://www.linkedin.com/in/mohamed-amin-chriki-jliouel-7a3347450/">LinkedIn</a></div>
+ <small>L'appareil démonté est un clin d'œil aux photos de Todd McLellan.</small>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const notes={
+ s:["L'écran : HTML, CSS, JavaScript","Ce que les gens voient et touchent. Chez ICONNECTED, c'était l'interface des techniciens. Ici, c'est cette page, sans framework."],
+ b:["La carte mère : PHP et Symfony","PHP est derrière mes deux projets : le suivi des réparations chez ICONNECTED et ma ToDo List, écrite sans framework."],
+ c:["La mémoire : MySQL et PostgreSQL","Concevoir les tables, les relier, écrire les requêtes. Ma ToDo List en a trois : utilisateur, liste et tâche."],
+ k:["L'appareil photo : les outils d'IA","J'utilise ChatGPT, GitHub Copilot et Cursor. Je prépare aussi une certification SAP sur la création d'agents IA."],
+ a:["La batterie : ce qui me fait avancer","Devenir Product Owner, et faire le lien entre les clients et les développeurs. Avant ça, je veux passer du temps à développer."],
+ f:["Le châssis : Python, Java, C#","Trois autres langages que je connais, pour développer des applications et automatiser des tâches."]};
+const pick=k=>{document.querySelectorAll('#mat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#nt').textContent=notes[k][0];$('#np').textContent=notes[k][1]};
+$('#mat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+pick('b');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const steps=['Reçu','Diagnostic','Réparation','Prêt'];
+const jobs=[
+ {n:'Téléphone',p:'Écran cassé',c:'Mme Leroy',t:1,s:2,l:['Appareil reçu','Écran à remplacer, pièce en stock','Réparation commencée']},
+ {n:'Ordinateur portable',p:'Ne démarre plus',c:'M. Benali',t:2,s:1,l:['Appareil reçu','Le chargeur fonctionne, test de la carte mère en cours']},
+ {n:'Tablette',p:'Batterie à changer',c:'Mme Garcia',t:1,s:0,l:['Appareil reçu']},
+ {n:'Téléphone',p:'Prise de charge abîmée',c:'M. Petit',t:2,s:3,l:['Appareil reçu','Prise remplacée','Charge testée, prêt à rendre']},
+ {n:'Console',p:'Ne lit plus les disques',c:'M. Moreau',t:1,s:1,l:['Appareil reçu','Lecteur à ouvrir']}];
+let who=0,cur=0,q='',adding=false;
+const techs=v=>[1,2].map(t=>`<option value="${t}" ${t===v?'selected':''}>Technicien ${t}</option>`).join('');
+const list=()=>{
+ $('#who').innerHTML=['Tous','Technicien 1','Technicien 2'].map((x,i)=>`<button class="btn" id="w${i}" data-w="${i}" aria-pressed="${i===who}">${x}</button>`).join('');
+ const f=jobs.map((j,i)=>[j,i]).filter(([j])=>(!who||j.t===who)&&(j.n+' '+j.p+' '+j.c).toLowerCase().includes(q));
+ $('#list').innerHTML=f.map(([j,i])=>`<button id="j${i}" data-j="${i}" aria-pressed="${!adding&&i===cur}"><b>${esc(j.n)}</b><span class="tag t${j.s}">${steps[j.s]}</span><small>${esc(j.p)}, ${esc(j.c)}</small></button>`).join('')||'<p>Aucune réparation ne correspond.</p>';
+ const k=jobs.filter(j=>j.s<3).length;$('#count').textContent=k+' en cours, '+(jobs.length-k)+' à rendre';
+};
+const fiche=()=>{
+ const j=jobs[cur];
+ $('#fiche').innerHTML=adding?`<form id="add"><h3>Nouvel appareil</h3><label for="an">Appareil</label><input id="an" required maxlength="60"><label for="ap">Panne</label><input id="ap" required maxlength="80"><label for="ac">Client</label><input id="ac" required maxlength="60"><label for="at">Technicien</label><select id="at">${techs(1)}</select><div class="row" style="margin-top:18px"><button class="btn go">Enregistrer</button><button type="button" class="btn" id="cancel">Annuler</button></div></form>`
+ :`<h3>${esc(j.n)}</h3><p>${esc(j.p)}, pour ${esc(j.c)}</p><div class="steps">${steps.map((s,k)=>`<i class="${k<j.s?'ok':k===j.s?'now':''}">${s}</i>`).join('')}</div><div class="row"><button class="btn go" id="next" ${j.s<3?'':'disabled'}>${j.s<3?'Passer à : '+steps[j.s+1]:'Prêt à rendre'}</button><button class="btn" id="prev" ${j.s?'':'disabled'}>Étape précédente</button></div><label for="tech">Technicien</label><select id="tech">${techs(j.t)}</select><label>Suivi</label><ul id="log">${j.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><form class="row" id="note"><input id="msg" required maxlength="140" placeholder="Ajouter une note" aria-label="Ajouter une note"><button class="btn">Ajouter</button></form>`;
+};
+const all=id=>{list();fiche();if(id)document.getElementById(id)?.focus()};
+const move=d=>{const j=jobs[cur];j.s+=d;j.l.push('Étape : '+steps[j.s]);all(d>0?'next':'prev')};
+$('#app').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){who=+b.dataset.w;list();document.getElementById(b.id).focus()}
+ else if(b.dataset.j){cur=+b.dataset.j;adding=false;all(b.id);if(matchMedia('(max-width:760px)').matches)$('#fiche').scrollIntoView({block:'nearest'})}
+ else if(b.id==='new'){adding=true;all('an')}
+ else if(b.id==='cancel'){adding=false;all('new')}
+ else if(b.id==='next')move(1);else if(b.id==='prev')move(-1);
+});
+$('#app').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();list()}});
+$('#app').addEventListener('change',e=>{if(e.target.id==='tech'){const j=jobs[cur];j.t=+e.target.value;j.l.push('Confié au technicien '+j.t);all('tech')}});
+$('#app').addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='note'){const v=$('#msg').value.trim();if(v){jobs[cur].l.push(v);all('msg')}}
+ else{const v=i=>$(i).value.trim();if(!v('#an')||!v('#ap')||!v('#ac'))return;jobs.unshift({n:v('#an'),p:v('#ap'),c:v('#ac'),t:+$('#at').value,s:0,l:['Appareil reçu']});cur=0;who=0;q='';$('#q').value='';adding=false;all('next')}
+});
+all();
+}
+</script>
+</body>
+</html>
